@@ -20,17 +20,17 @@ cmake --build build_fuzz -j "$(($(nproc)+1))" && \
 for i in $(find ../qa-assets-active-fuzzing/fuzz_corpora/ -mindepth 1 -maxdepth 1 -type d | shuf | head -n10);
     do notify-send -u critical 'Fuzzing '+$i && \
     # Run a few threads without sanitizers to run at limited length to foster reduced length seeds
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=32 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=96 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -reload=1 -max_total_time=3600 -max_len=96 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=288 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -reload=1 -max_total_time=3600 -max_len=288 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=864 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -reload=1 -max_total_time=3600 -max_len=864 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=32 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=96 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -reload=1 -max_total_time=3600 -max_len=96 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=288 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -reload=1 -max_total_time=3600 -max_len=288 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -use_value_profile=1 -reload=1 -max_total_time=3600 -max_len=864 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -reload=1 -max_total_time=3600 -max_len=864 $i & \
     # Run most threads without sanitizers
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=1 -use_value_profile=1 -reload=1 -max_total_time=3600 $i & \
-    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -fork=18 -reload=1 -max_total_time=3600 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -use_value_profile=1 -reload=1 -max_total_time=3600 $i & \
+    FUZZ=$(basename $i) build_fuzz_nosan/bin/fuzz -jobs=18 -workers=18 -reload=1 -max_total_time=3600 $i & \
     # Run a thread each with and without use_value_profile and all sanitizers enabled
-    FUZZ=$(basename $i) build_fuzz/bin/fuzz -fork=1 -use_value_profile=1 -reload=1 -max_total_time=3600 $i & \
-    FUZZ=$(basename $i) build_fuzz/bin/fuzz -fork=1 -reload=1 -max_total_time=3600 $i & \
+    FUZZ=$(basename $i) build_fuzz/bin/fuzz -use_value_profile=1 -reload=1 -max_total_time=3600 $i & \
+    FUZZ=$(basename $i) build_fuzz/bin/fuzz -reload=1 -max_total_time=3600 $i & \
     wait; done; notify-send -u critical 'FINISHED FUZZING 10 QA-ASSETS for 28×1h each'
