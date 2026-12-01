@@ -103,9 +103,9 @@ export UBSAN_OPTIONS=suppressions=test/sanitizer_suppressions/ubsan:print_stackt
 4. Check out a branch for the upstream submission
 ```
 cd ~/Workspace/qa-assets
-git pull upstream main
-git reset --hard upstream/main
+git fetch upstream main
 git checkout -b "202y-mm-murch-inputs"
+git reset --hard upstream/main
 ```
 
 5. Move aside the upstream fuzz inputs to make room for new corpora
